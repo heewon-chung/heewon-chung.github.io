@@ -175,6 +175,54 @@
       }
 
       const courseData = {
+        probability: {
+          title: "확률 및 통계",
+          subtitle: "Probability and Statistics",
+          semesters: ["2025 Fall", "2026 Fall"],
+          description:
+            "확률론과 통계학의 기본 개념을 학습하고, 데이터 분석의 수학적 기초를 다룹니다.",
+          topics: [
+            "확률의 기본 개념과 공리",
+            "확률 변수와 확률 분포",
+            "이항분포, 정규분포, 포아송분포",
+            "표본 추출과 표본 분포",
+            "점추정과 구간추정",
+            "가설 검정과 유의성 검정",
+            "상관관계와 회귀분석",
+          ],
+        },
+        java2: {
+          title: "Java프로그래밍 2",
+          subtitle: "Java Programming 2",
+          semesters: ["2025 Fall", "2026 Fall"],
+          description:
+            "Java 프로그래밍의 심화 주제를 다루며, 실무에서 활용 가능한 응용 프로그램 개발 능력을 기릅니다.",
+          topics: [
+            "컬렉션 프레임워크",
+            "제네릭과 람다 표현식",
+            "스트림 API",
+            "멀티스레드 프로그래밍",
+            "네트워크 프로그래밍",
+            "GUI 프로그래밍 (JavaFX)",
+          ],
+        },
+        "blockchain-programming": {
+          title: "블록체인프로그래밍",
+          subtitle: "Blockchain Programming",
+          level: "대학원",
+          semesters: ["2026 Fall"],
+          description:
+            "Python으로 비트코인의 거래 검증과 채굴 원리를 살펴보고, Solidity로 이더리움 스마트 컨트랙트를 작성해 배포하고 호출합니다.",
+          topics: [
+            "해시 함수와 머클 트리를 이용한 데이터 무결성 검증",
+            "공개키와 개인키, 전자서명을 통한 거래 승인",
+            "비트코인의 UTXO 모델, 채굴과 합의",
+            "이더리움의 계정 모델, 가스와 가상 머신(EVM)",
+            "스마트 컨트랙트와 지갑을 연동한 탈중앙화 앱(DApp) 개발",
+            "탈중앙화 금융(DeFi)의 자동화 마켓 메이커(AMM)와 유동성 풀",
+            "스테이블코인의 담보 구조와 가격 연동 실패 사례",
+          ],
+        },
         java1: {
           title: "Java프로그래밍 1",
           subtitle: "Java Programming 1",
@@ -205,35 +253,38 @@
             "조합론과 경우의 수",
           ],
         },
-        java2: {
-          title: "Java프로그래밍 2",
-          subtitle: "Java Programming 2",
-          semesters: ["2025 Fall"],
+        "information-security": {
+          title: "정보보안특론",
+          subtitle: "Special Topics in Information Security",
+          level: "대학원",
+          semesters: ["2026 Spring"],
           description:
-            "Java 프로그래밍의 심화 주제를 다루며, 실무에서 활용 가능한 응용 프로그램 개발 능력을 기릅니다.",
+            "Python 보안 라이브러리로 암호 알고리즘의 동작 원리를 확인하고, 블록체인과 클라우드 보안에 쓰이는 암호 프로토콜을 구현합니다.",
           topics: [
-            "컬렉션 프레임워크",
-            "제네릭과 람다 표현식",
-            "스트림 API",
-            "멀티스레드 프로그래밍",
-            "네트워크 프로그래밍",
-            "GUI 프로그래밍 (JavaFX)",
+            "안전한 난수 생성과 AES-GCM 암호화",
+            "해시 함수와 Argon2를 이용한 비밀번호 보호",
+            "RSA 공개키 암호와 타원곡선 기반 키 교환",
+            "전자서명과 X.509 인증서, TOTP와 JWT를 활용한 사용자 인증",
+            "양자내성암호(PQC)와 완전동형암호(FHE) 실습",
+            "다자간 계산(MPC)과 샤미르 비밀 분산",
+            "슈노르 영지식 증명과 산술 회로 기반 zk-SNARK 실습",
           ],
         },
-        probability: {
-          title: "확률 및 통계",
-          subtitle: "Probability and Statistics",
+        "data-security": {
+          title: "데이터보안특론",
+          subtitle: "Special Topics in Data Security",
+          level: "대학원",
           semesters: ["2025 Fall"],
           description:
-            "확률론과 통계학의 기본 개념을 학습하고, 데이터 분석의 수학적 기초를 다룹니다.",
+            "암호학의 기본 원리가 HTTPS와 블록체인에서 데이터를 보호하는 데 어떻게 쓰이는지 살펴보고, 데이터 보안 분야의 연구 논문을 조사해 발표합니다.",
           topics: [
-            "확률의 기본 개념과 공리",
-            "확률 변수와 확률 분포",
-            "이항분포, 정규분포, 포아송분포",
-            "표본 추출과 표본 분포",
-            "점추정과 구간추정",
-            "가설 검정과 유의성 검정",
-            "상관관계와 회귀분석",
+            "데이터 보안의 세 요소인 기밀성, 무결성, 가용성",
+            "스트림 암호와 블록 암호",
+            "해시 함수와 HMAC을 이용한 메시지 인증",
+            "키 분배 문제와 RSA 공개키 암호",
+            "전자서명과 공개키 기반 구조(PKI), HTTPS 인증서의 역할",
+            "블록체인에서 암호학의 역할과 연구 동향",
+            "동형암호와 영지식 증명 라이브러리 실습",
           ],
         },
         digital: {
@@ -310,6 +361,7 @@
                         <span class="course-subtitle">${course.subtitle}</span>
                     </div>
                     <div class="course-semesters">
+                        ${course.level ? `<span class="semester-tag">${course.level}</span>` : ""}
                         ${semestersHtml}
                     </div>
                     <div class="course-details">

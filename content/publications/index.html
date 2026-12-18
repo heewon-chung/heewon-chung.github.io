@@ -110,7 +110,7 @@
         text-decoration: none;
         cursor: pointer;
       }
-      .paper-title:hover {
+      a.paper-title:hover {
         text-decoration: underline;
       }
       .authors {
@@ -206,6 +206,9 @@
         <button class="filter-button" onclick="filterPapers('pso', this)">
           Set Operations
         </button>
+        <button class="filter-button" onclick="filterPapers('pir', this)">
+          PIR
+        </button>
         <button class="filter-button" onclick="filterPapers('vc', this)">
           VC
         </button>
@@ -246,6 +249,27 @@
       }
 
       const paperData = [
+        {
+          title:
+            "DKW-PIR: Design and Analysis of a Single-Server Keyword Private Information Retrieval Scheme with Keyword Distribution",
+          authors: "Heewon Chung",
+          conference:
+            "Journal of The Korea Institute of Information Security & Cryptology, 2026 (to be appear)",
+          tags: ["pir"],
+          abstract:
+            "Abstract: Private Information Retrieval lets clients retrieve data without revealing requested items. Keyword services such as private DNS exhibit highly skewed query distributions. We propose DKW-PIR, leveraging query popularity to reduce expected retrieval costs while preserving privacy. It completes queries even when the key is absent without additional queries, and distinguishes value-recovery failures from false positives. In a case study of 100 million domains using Chrome page-load statistics as the query distribution, guaranteeing at least 50% success for unpopular keys and 97.5% average success for existing keys reduced expected communication and server execution time by 45.1% and 49.7%, respectively.",
+        },
+        {
+          title:
+            "Piccard: MinHash-based Similarity Search with Untrusted Servers",
+          url: "https://ieeexplore.ieee.org/document/11849583",
+          authors: "Myungsun Kim, Heewon Chung",
+          conference:
+            "IEEE Transactions on Knowledge and Data Engineering (early access)",
+          tags: ["pso", "fhe"],
+          abstract:
+            "Abstract: Jaccard similarity is fundamental to data integration tasks including record linkage, deduplication, and near-duplicate detection. As organizations increasingly outsource data processing to cloud servers, computing similarity over remotely-held datasets while preserving data confidentiality becomes essential. Existing solutions either sacrifice efficiency for strong confidentiality guarantees or achieve high performance at the cost of information leakage to the server. <br> In this work, we present Piccard, a practical protocol for outsourced Jaccard similarity estimation. Our key insight is combining minwise hashing with one-hot encoding to produce compact, fixed-size feature vectors that enable efficient similarity estimation. Leveraging the SIMD capabilities of the BFV fully homomorphic encryption (FHE) scheme, we compute similarity on encrypted features using only O(log N) homomorphic operations where N is the ring dimension. Unlike prior FHE-based approaches, Piccard requires no homomorphic division. We formalize approximate private Jaccard estimation as an ideal functionality, prove security with respect to it, and bound the estimation error. Experimental results show that Piccard achieves speedups of up to 36× over a universe-sized FHE baseline built on the set encoding of the state-of-the-art protocol—which itself attains only a weaker security notion. Among the leakage-free additively homomorphic protocols sharing our security profile, Piccard outperforms the Paillier-based one by nearly 500×. The elliptic-curve alternative is fast per query but requires the two owners to interact for every query, whereas Piccard needs no such interaction. We also provide variants supporting bounded-dynamic set updates and threshold-based similarity decisions.",
+        },
         {
           title:
             "Doubly Efficient Fuzzy Private Set Intersection for High-Dimensional Data With Cosine Similarity",
@@ -369,9 +393,12 @@
           const item = document.createElement("li");
           item.className = "paper-item";
           item.dataset.tags = paper.tags.join(" ");
+          const titleHtml = paper.url
+            ? `<a class="paper-title" href="${paper.url}" target="_blank" rel="noopener">${paper.title}</a>`
+            : `<span class="paper-title">${paper.title}</span>`;
           item.innerHTML = `
             <div class="paper-header">
-                <a class="paper-title" href="${paper.url}" target="_blank" rel="noopener">${paper.title}</a>
+                ${titleHtml}
                 <span class="authors">${paper.authors.replace("Heewon Chung", "<span class='highlight'>Heewon Chung</span>")}</span>
                 <span class="conference">${paper.conference}</span>
                 <div class="tags">
@@ -411,7 +438,7 @@
               return;
             }
             // 논문 제목(링크) 클릭 시에는 아코디언 토글 없이 링크만 동작
-            if (e.target.classList.contains("paper-title")) return;
+            if (e.target.matches("a.paper-title")) return;
             const currentlyActive =
               document.querySelector(".paper-item.active");
             if (currentlyActive && currentlyActive !== item) {
