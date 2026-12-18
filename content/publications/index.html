@@ -251,16 +251,6 @@
       const paperData = [
         {
           title:
-            "DKW-PIR: 키워드 분포를 고려한 단일 서버 Private Information Retrieval 설계와 분석",
-          authors: "Heewon Chung",
-          conference:
-            "Journal of The Korea Institute of Information Security & Cryptology, 2026 (to be appear)",
-          tags: ["pir"],
-          abstract:
-            "Abstract: Private Information Retrieval (PIR)은 사용자가 서버에서 항목을 조회하면서도 조회 대상을 서버에 노출하지 않는 암호 프로토콜이다. 비공개 DNS와 같은 키워드 기반 서비스에서는 소수의 인기 키워드에 질의가 집중된다. 본 논문은 프라이버시를 유지하면서 인기 편중을 활용하여 조회 비용을 줄이는 DKW-PIR을 제안한다. 질의 키가 없는 경우에도 추가 질의 없이 조회를 마치도록 구성하고, 값 복구 실패와 오탐을 구분하여 정확성 조건을 제시한다. Chrome 페이지 로드 통계를 질의 분포로 가정한 1억개 도메인 사례에서 비인기 키의 성공률을 50% 이상, 존재 키의 평균 성공률을 97.5% 이상으로 설정하면 기대 통신량과 서버 실행 시간이 각각 45.1%, 49.7% 감소하였다.",
-        },
-        {
-          title:
             "Piccard: MinHash-based Similarity Search with Untrusted Servers",
           url: "https://ieeexplore.ieee.org/document/11849583",
           authors: "Myungsun Kim, Heewon Chung",
@@ -269,6 +259,16 @@
           tags: ["pso", "fhe"],
           abstract:
             "Abstract: Jaccard similarity is fundamental to data integration tasks including record linkage, deduplication, and near-duplicate detection. As organizations increasingly outsource data processing to cloud servers, computing similarity over remotely-held datasets while preserving data confidentiality becomes essential. Existing solutions either sacrifice efficiency for strong confidentiality guarantees or achieve high performance at the cost of information leakage to the server. <br> In this work, we present Piccard, a practical protocol for outsourced Jaccard similarity estimation. Our key insight is combining minwise hashing with one-hot encoding to produce compact, fixed-size feature vectors that enable efficient similarity estimation. Leveraging the SIMD capabilities of the BFV fully homomorphic encryption (FHE) scheme, we compute similarity on encrypted features using only O(log N) homomorphic operations where N is the ring dimension. Unlike prior FHE-based approaches, Piccard requires no homomorphic division. We formalize approximate private Jaccard estimation as an ideal functionality, prove security with respect to it, and bound the estimation error. Experimental results show that Piccard achieves speedups of up to 36× over a universe-sized FHE baseline built on the set encoding of the state-of-the-art protocol—which itself attains only a weaker security notion. Among the leakage-free additively homomorphic protocols sharing our security profile, Piccard outperforms the Paillier-based one by nearly 500×. The elliptic-curve alternative is fast per query but requires the two owners to interact for every query, whereas Piccard needs no such interaction. We also provide variants supporting bounded-dynamic set updates and threshold-based similarity decisions.",
+        },
+        {
+          title:
+            "DKW-PIR: 키워드 분포를 고려한 단일 서버 Private Information Retrieval 설계와 분석",
+          authors: "Heewon Chung",
+          conference:
+            "정보보호학회논문지, 2026 (to be appear)",
+          tags: ["pir"],
+          abstract:
+            "Abstract: Private Information Retrieval (PIR)은 사용자가 서버에서 항목을 조회하면서도 조회 대상을 서버에 노출하지 않는 암호 프로토콜이다. 비공개 DNS와 같은 키워드 기반 서비스에서는 소수의 인기 키워드에 질의가 집중된다. 본 논문은 프라이버시를 유지하면서 인기 편중을 활용하여 조회 비용을 줄이는 DKW-PIR을 제안한다. 질의 키가 없는 경우에도 추가 질의 없이 조회를 마치도록 구성하고, 값 복구 실패와 오탐을 구분하여 정확성 조건을 제시한다. Chrome 페이지 로드 통계를 질의 분포로 가정한 1억개 도메인 사례에서 비인기 키의 성공률을 50% 이상, 존재 키의 평균 성공률을 97.5% 이상으로 설정하면 기대 통신량과 서버 실행 시간이 각각 45.1%, 49.7% 감소하였다.",
         },
         {
           title:
